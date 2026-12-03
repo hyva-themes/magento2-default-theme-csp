@@ -35,7 +35,7 @@ $content = $block->getContent() ?? $block->getChildHtml();
 $cssClasses = $block->getCssClasses() ?: 'relative inline-block';
 $btnCssClasses = $block->getBtnCssClasses() ?: 'btn bg-transparent border-transparent p-1';
 $menuCssClasses = implode(' ', array_filter([
-    'z-20 absolute min-w-40 sm:w-max py-2 px-1 rounded-md border border-transparent shadow-lg bg-surface overflow-auto',
+    'z-20 absolute min-w-40 sm:w-max py-2 px-1 rounded-md border border-gray-200 shadow-lg bg-surface overflow-auto',
     $block->getMenuPosition() === 'top' ? 'bottom-full mb-2' : 'top-full mt-2',
     match ($block->getMenuAlign()) {
         'start' => 'start-0',
