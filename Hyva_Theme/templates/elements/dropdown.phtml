@@ -1,0 +1,109 @@
+<?php
+/**
+ * Hyvä Themes - https://hyva.io
+ * Copyright © Hyvä Themes. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Hyva\Theme\ViewModel\LucideIcons;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+/** @var HyvaCsp $hyvaCsp */
+
+/** @var LucideIcons $lucideIcons */
+$lucideIcons = $viewModels->require(LucideIcons::class);
+
+$icon = (string) $block->getIcon();
+$iconSize = (int) ($block->getIconSize() ?: 24);
+$label = (string) $block->getLabel();
+if (!$icon && !$label) {
+    // Like a details element without summary, there is always a visible label, matching the accessible name
+    $label = (string) ($block->getAriaLabel() ?: __('Details'));
+}
+$showChevron = (bool) $block->getChevron();
+$ariaLabel = (string) ($block->getAriaLabel() ?: $label);
+$buttonId = (string) $block->getButtonId();
+$content = $block->getContent() ?? $block->getChildHtml();
+$cssClasses = $block->getCssClasses() ?: 'relative inline-block';
+$btnCssClasses = $block->getBtnCssClasses() ?: 'btn bg-transparent border-transparent p-1';
+$menuCssClasses = implode(' ', array_filter([
+    'z-20 absolute min-w-40 sm:w-max py-2 px-1 rounded-md shadow-lg bg-surface overflow-auto',
+    $block->getMenuPosition() === 'top' ? 'bottom-full mb-2' : 'top-full mt-2',
+    match ($block->getMenuAlign()) {
+        'start' => 'start-0',
+        'center' => 'left-1/2 -translate-x-1/2',
+        default => 'end-0',
+    },
+    $block->getMenuCssClasses(),
+]));
+?>
+<div
+    class="<?= $escaper->escapeHtmlAttr($cssClasses) ?>"
+    x-data="hyvaDropdown"
+    x-bind="eventListeners"
+>
+    <button
+        type="button"
+        <?php if ($buttonId): ?>id="<?= $escaper->escapeHtmlAttr($buttonId) ?>"<?php endif; ?>
+        class="group <?= $escaper->escapeHtmlAttr($btnCssClasses) ?>"
+        @click="toggleOpen"
+        :aria-expanded="open"
+        aria-haspopup="true"
+        <?php if ($ariaLabel && $ariaLabel !== $label): ?>
+            aria-label="<?= $escaper->escapeHtmlAttr($ariaLabel) ?>"
+        <?php endif; ?>
+    >
+        <?php if ($icon): ?>
+            <?= $lucideIcons->renderHtml($icon, 'shrink-0', $iconSize, $iconSize, ['aria-hidden' => 'true']) ?>
+        <?php endif; ?>
+        <?php if ($label): ?>
+            <span><?= $escaper->escapeHtml($label) ?></span>
+        <?php endif; ?>
+        <?php if ($showChevron): ?>
+            <?= $lucideIcons->chevronDownHtml(
+                'shrink-0 transition-transform group-aria-expanded:rotate-180',
+                18,
+                18,
+                ['aria-hidden' => 'true']
+            ) ?>
+        <?php endif; ?>
+    </button>
+    <nav
+        class="<?= $escaper->escapeHtmlAttr($menuCssClasses) ?>"
+        <?php if ($ariaLabel): ?>aria-label="<?= $escaper->escapeHtmlAttr($ariaLabel) ?>"<?php endif; ?>
+        x-show="open"
+        x-transition
+        x-cloak
+    >
+        <?= /* @noEscape */ $content ?>
+    </nav>
+</div>
+<script>
+    function hyvaDropdown() {
+        return hyva.createBooleanObject('open', false, {
+            eventListeners: {
+                ['@pageshow.window'](event) {
+                    if (event.persisted) {
+                        this.setOpenFalse()
+                    }
+                },
+                ['@keyup.escape']() {
+                    this.setOpenFalse()
+                },
+                ['@click.outside']() {
+                    this.setOpenFalse()
+                }
+            }
+        })
+    }
+    window.addEventListener('alpine:init', () => Alpine.data('hyvaDropdown', hyvaDropdown), {once: true})
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
