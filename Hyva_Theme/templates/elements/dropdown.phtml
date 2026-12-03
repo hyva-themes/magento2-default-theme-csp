@@ -13,8 +13,6 @@ use Hyva\Theme\ViewModel\LucideIcons;
 use Magento\Framework\Escaper;
 use Magento\Framework\View\Element\Template;
 
-// phpcs:disable Generic.Files.LineLength.TooLong
-
 /** @var Template $block */
 /** @var Escaper $escaper */
 /** @var ViewModelRegistry $viewModels */
@@ -59,7 +57,9 @@ $menuCssClasses = implode(' ', array_filter([
         @click="toggleOpen"
         :aria-expanded="open"
         aria-haspopup="true"
-        <?php if ($ariaLabel && $ariaLabel !== $label): ?>aria-label="<?= $escaper->escapeHtmlAttr($ariaLabel) ?>"<?php endif; ?>
+        <?php if ($ariaLabel && $ariaLabel !== $label): ?>
+            aria-label="<?= $escaper->escapeHtmlAttr($ariaLabel) ?>"
+        <?php endif; ?>
     >
         <?php if ($icon): ?>
             <?= $lucideIcons->renderHtml($icon, 'shrink-0', $iconSize, $iconSize, ['aria-hidden' => 'true']) ?>
@@ -68,7 +68,12 @@ $menuCssClasses = implode(' ', array_filter([
             <span><?= $escaper->escapeHtml($label) ?></span>
         <?php endif; ?>
         <?php if ($showChevron): ?>
-            <?= $lucideIcons->chevronDownHtml('shrink-0 transition-transform group-aria-expanded:rotate-180', 18, 18, ['aria-hidden' => 'true']) ?>
+            <?= $lucideIcons->chevronDownHtml(
+                'shrink-0 transition-transform group-aria-expanded:rotate-180',
+                18,
+                18,
+                ['aria-hidden' => 'true']
+            ) ?>
         <?php endif; ?>
     </button>
     <nav
