@@ -325,6 +325,7 @@ $currentProduct = $viewModels->require(CurrentProduct::class);
             },
             sortImagesByPosition(images) {
                 return images.sort((x, y) => {
+                    if (!!x.isMain !== !!y.isMain) return x.isMain ? -1 : 1;
                     return x.position === y.position ? 0 : (parseInt(x.position) > parseInt(y.position) ? 1 : -1)
                 });
             },
