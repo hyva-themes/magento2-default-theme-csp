@@ -8,6 +8,42 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
 [Unreleased]: https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/compare/1.5.5...main
 
+### Added
+
+-   **Dropdown element template**  
+    `Hyva_Theme::elements/dropdown.phtml` renders a toggle button with a menu, built from layout XML with the `content`
+    argument or child blocks.
+    For more information, please refer to [merge request #1607](https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/merge_requests/1607).
+
+-   **Share menu on product pages**  
+    A share menu next to the wishlist and compare buttons with Copy link, Email, the device share sheet and the share
+    options picked in Stores > Configuration > Hyvä Themes > General > Social Sharing. It is off by default.
+    For more information, please refer to [merge request #1608](https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/merge_requests/1608).
+
+-   **`--dialog-radius` CSS variable for the HTML dialog**  
+    For more information, please refer to [issue #1409](https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/issues/1409).
+
+    Many thanks to Lars de Weert (Made by Mouses) for the contribution!
+
+### Changed
+
+-   **Fixed missing label on the gallery lightbox close button**  
+    For more information, please refer to [issue #1406](https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/issues/1406).
+
+-   **Matched the Email to a Friend button to the wishlist and compare buttons**  
+    For more information, please refer to [issue #1407](https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/issues/1407).
+
+-   **Fixed the gallery opening on the first image instead of the main image of the selected variant**  
+    For more information, please refer to [issue #1408](https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/issues/1408).
+
+-   **Fixed the rating label of products without reviews**  
+    Screen readers announced a rating of 0 stars, they now read "Be the first to review this product".
+    For more information, please refer to [issue #1410](https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/issues/1410).
+
+### Removed
+
+-   Nothing Removed
+
 ## [1.5.5] - 2026-11-25
 
 [1.5.5]: https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/compare/1.5.4...1.5.5
