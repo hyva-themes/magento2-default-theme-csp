@@ -364,6 +364,7 @@ $captionCssClasses = 'absolute bottom-2 text-sm py-1 px-2 rounded bg-gray-200/60
         <button
             type="button"
             class="absolute right-2 top-2 <?= $escaper->escapeHtmlAttr($btnCssClasses) ?>"
+            aria-label="<?= $escaper->escapeHtmlAttr(__('Close fullscreen')) ?>"
             @click="closeLightbox"
         >
             <?= $lucideIcons->xHtml('', $btnIconSize, $btnIconSize, ['aria-hidden' => 'true']); ?>
