@@ -498,6 +498,22 @@ This release contains the same changes as [1.4.10].
 
 -   Nothing Removed
 
+## [1.4.12] - 2026-12-11
+
+[1.4.12]: https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/compare/1.4.11...1.4.12
+
+### Added
+
+-   Nothing Added
+
+### Changed
+
+-   Nothing Changed
+
+### Removed
+
+-   Nothing Removed
+
 ## [1.4.11] - 2026-10-12
 
 [1.4.11]: https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/compare/1.4.10...1.4.11
@@ -1012,6 +1028,22 @@ This release contains the same changes as [1.4.10].
 
 -   **Removed dependency on the reset-theme**
     For more information, please refer to the [upgrade docs](./upgrading-to-1-4-0.md).
+
+## [1.3.24] - 2026-12-11
+
+[1.3.24]: https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/compare/1.3.23...1.3.24
+
+### Added
+
+-   Nothing Added
+
+### Changed
+
+-   Nothing Changed
+
+### Removed
+
+-   Nothing Removed
 
 ## [1.3.23] - 2026-10-12
 
