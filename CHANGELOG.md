@@ -6,7 +6,29 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
-[Unreleased]: https://gitlab.hyva.io/hyva-themes/magento2-default-theme-csp/-/compare/1.4.11...main
+[Unreleased]: https://gitlab.hyva.io/hyva-themes/magento2-default-theme-csp/-/compare/1.4.12...main
+
+## [1.4.12 CSP] - 2026-12-11
+
+[1.4.12 CSP]: https://gitlab.hyva.io/hyva-themes/magento2-default-theme-csp/-/compare/1.4.11...1.4.12
+
+Same as default theme
+
+## [1.4.12] - 2026-12-11
+
+[1.4.12]: https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/compare/1.4.11...1.4.12
+
+### Added
+
+-   Nothing Added
+
+### Changed
+
+-   Nothing Changed
+
+### Removed
+
+-   Nothing Removed
 
 ## [1.4.11 CSP] - 2026-10-12
 
@@ -634,6 +656,28 @@ Same as default theme
 
 -   **Removed dependency on the reset-theme**
     For more information, please refer to the [upgrade docs](./upgrading-to-1-4-0.md).
+
+## [1.3.24 CSP] - 2026-12-11
+
+[1.3.24 CSP]: https://gitlab.hyva.io/hyva-themes/magento2-default-theme-csp/-/compare/1.3.23...1.3.24
+
+Same as default theme
+
+## [1.3.24] - 2026-12-11
+
+[1.3.24]: https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/compare/1.3.23...1.3.24
+
+### Added
+
+-   Nothing Added
+
+### Changed
+
+-   Nothing Changed
+
+### Removed
+
+-   Nothing Removed
 
 ## [1.3.23 CSP] - 2026-10-12
 
