@@ -40,10 +40,8 @@ $mailtoUrl = $sendFriendViewModel->getEmailToFriendUrl($product);
     <a href="<?= $escaper->escapeUrl($mailtoUrl) ?>"
        title="<?= $escaper->escapeHtmlAttr(__('Email to a Friend')) ?>"
        aria-label="<?= $escaper->escapeHtmlAttr(__('Email to a Friend')) ?>"
-       class="mailto friend rounded-full w-10 h-10 bg-gray-200 p-0 border-0 inline-flex
-       items-center justify-center text-gray-500 hover:text-blue-600 ml-2"
+       class="mailto friend btn p-2 rounded-full"
     >
         <?= $lucideIcons->mailHtml('', 20, 20, ['aria-hidden' => 'true']) ?>
-        <span class="sr-only"><?= $escaper->escapeHtml(__('Email to a Friend')) ?></span>
     </a>
 <?php endif; ?>

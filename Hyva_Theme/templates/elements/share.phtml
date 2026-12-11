@@ -1,0 +1,132 @@
+<?php
+/**
+ * Hyvä Themes - https://hyva.io
+ * Copyright © Hyvä Themes. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\SocialShare\ShareDataInterface;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Hyva\Theme\ViewModel\LucideIcons;
+use Hyva\Theme\ViewModel\SocialShare;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+/** @var HyvaCsp $hyvaCsp */
+
+/** @var SocialShare $socialShare */
+$socialShare = $viewModels->require(SocialShare::class);
+
+/** @var LucideIcons $lucideIcons */
+$lucideIcons = $viewModels->require(LucideIcons::class);
+
+$shareData = $block->getData('share_data');
+$url = $shareData instanceof ShareDataInterface ? $shareData->getShareUrl() : '';
+if ($url === '' || !$socialShare->isEnabled()) {
+    return;
+}
+$title = $shareData->getShareTitle();
+$links = $socialShare->getLinks($url, $title, $shareData->getShareImage());
+$spriteUrl = $block->getViewFileUrl('Hyva_Theme::svg/social-icons.svg');
+
+$cssClasses = $block->getCssClasses() ?: '';
+$itemClasses = 'flex items-center justify-between gap-6 w-full px-3 py-1.5 rounded-md text-start whitespace-nowrap hover:bg-gray-100';
+$iconClasses = 'shrink-0';
+?>
+<menu
+    class="<?= $escaper->escapeHtmlAttr($cssClasses) ?>"
+    x-data="hyvaShare"
+    data-url="<?= $escaper->escapeHtmlAttr($url) ?>"
+    data-title="<?= $escaper->escapeHtmlAttr($title) ?>"
+    data-copy-label="<?= $escaper->escapeHtmlAttr(__('Copy link')) ?>"
+    data-copied-label="<?= $escaper->escapeHtmlAttr(__('Link copied')) ?>"
+    data-copy-error="<?= $escaper->escapeHtmlAttr(__('The link could not be copied.')) ?>"
+>
+    <li x-show="canCopy" x-cloak>
+        <button type="button" class="<?= $escaper->escapeHtmlAttr($itemClasses) ?>" @click="copyLink">
+            <span x-text="copyLabel"><?= $escaper->escapeHtml(__('Copy link')) ?></span>
+            <?= $lucideIcons->linkHtml($iconClasses, 20, 20, ['aria-hidden' => 'true']) ?>
+        </button>
+        <span class="sr-only" role="status" x-text="status"></span>
+    </li>
+    <li>
+        <a
+            class="<?= $escaper->escapeHtmlAttr($itemClasses) ?>"
+            href="<?= $escaper->escapeUrl($socialShare->getEmailUrl($url, $title)) ?>"
+            aria-label="<?= $escaper->escapeHtmlAttr(__('Share via email')) ?>"
+        >
+            <span><?= $escaper->escapeHtml(__('Email')) ?></span>
+            <?= $lucideIcons->mailHtml($iconClasses, 20, 20, ['aria-hidden' => 'true']) ?>
+        </a>
+    </li>
+    <?php foreach ($links as $link): ?>
+        <li>
+            <a
+                class="<?= $escaper->escapeHtmlAttr($itemClasses) ?>"
+                href="<?= $escaper->escapeUrl($link['href']) ?>"
+                <?php if (!str_starts_with($link['href'], 'mailto:')): ?>target="_blank" rel="noopener noreferrer"<?php endif; ?>
+            >
+                <span><?= $escaper->escapeHtml($link['label']) ?></span>
+                <svg class="<?= $escaper->escapeHtmlAttr($iconClasses) ?>" width="20" height="20" aria-hidden="true">
+                    <use href="<?= $escaper->escapeUrl($spriteUrl . '#social-' . $link['icon']) ?>"></use>
+                </svg>
+            </a>
+        </li>
+    <?php endforeach; ?>
+    <li x-show="canShare" x-cloak>
+        <button type="button" class="<?= $escaper->escapeHtmlAttr($itemClasses) ?>" @click="share">
+            <span><?= $escaper->escapeHtml(__('Share via…')) ?></span>
+            <?= $lucideIcons->shareHtml($iconClasses, 20, 20, ['aria-hidden' => 'true']) ?>
+        </button>
+    </li>
+</menu>
+<script>
+    function hyvaShare() {
+        let copiedTimer;
+
+        return {
+            url: '',
+            title: '',
+            copyLabel: '',
+            status: '',
+            labels: {},
+            canShare: typeof navigator.share === 'function',
+            canCopy: !!(window.isSecureContext && navigator.clipboard),
+            init() {
+                this.url = this.$el.dataset.url;
+                this.title = this.$el.dataset.title;
+                this.copyLabel = this.$el.dataset.copyLabel;
+                this.labels = {
+                    copy: this.$el.dataset.copyLabel,
+                    copied: this.$el.dataset.copiedLabel,
+                    error: this.$el.dataset.copyError
+                };
+            },
+            share() {
+                // Closing the share sheet rejects with an AbortError, nothing to report
+                navigator.share({title: this.title, url: this.url}).catch(() => {});
+            },
+            copyLink() {
+                clearTimeout(copiedTimer);
+                navigator.clipboard.writeText(this.url).then(() => {
+                    this.copyLabel = this.labels.copied;
+                    this.status = this.labels.copied;
+                    copiedTimer = setTimeout(() => {
+                        this.copyLabel = this.labels.copy;
+                        this.status = '';
+                    }, 2000);
+                }).catch(() => {
+                    this.status = this.labels.error;
+                });
+            }
+        };
+    }
+    window.addEventListener('alpine:init', () => Alpine.data('hyvaShare', hyvaShare), {once: true});
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>

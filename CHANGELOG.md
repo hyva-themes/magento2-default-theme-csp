@@ -6,7 +6,47 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
-[Unreleased]: https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/compare/1.5.5...main
+[Unreleased]: https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/compare/1.5.6...main
+
+## [1.5.7] - 2026-12-11
+
+[1.5.7]: https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/compare/1.5.5...1.5.7
+
+### Added
+
+-   **Dropdown element template**  
+    `Hyva_Theme::elements/dropdown.phtml` renders a toggle button with a menu, built from layout XML with the `content`
+    argument or child blocks.
+    For more information, please refer to [merge request #1607](https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/merge_requests/1607).
+
+-   **Share menu on product pages**  
+    A share menu next to the wishlist and compare buttons with Copy link, Email, the device share sheet and the share
+    options picked in Stores > Configuration > Hyvä Themes > General > Social Sharing. It is off by default.
+    For more information, please refer to [merge request #1608](https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/merge_requests/1608).
+
+-   **`--dialog-radius` CSS variable for the HTML dialog**  
+    For more information, please refer to [issue #1409](https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/issues/1409).
+
+    Many thanks to Lars de Weert (Made by Mouses) for the contribution!
+
+### Changed
+
+-   **Fixed missing label on the gallery lightbox close button**  
+    For more information, please refer to [issue #1406](https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/issues/1406).
+
+-   **Matched the Email to a Friend button to the wishlist and compare buttons**  
+    For more information, please refer to [issue #1407](https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/issues/1407).
+
+-   **Fixed the gallery opening on the first image instead of the main image of the selected variant**  
+    For more information, please refer to [issue #1408](https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/issues/1408).
+
+-   **Fixed the rating label of products without reviews**  
+    Screen readers announced a rating of 0 stars, they now read "Be the first to review this product".
+    For more information, please refer to [issue #1410](https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/issues/1410).
+
+### Removed
+
+-   Nothing Removed
 
 ## [1.5.5] - 2026-11-25
 
@@ -453,6 +493,22 @@ This release contains the same changes as [1.4.10].
     Highlights across both releases include first-party scrollbar styling, new zoom and tab-size utilities, four new neutral color palettes, extended logical property utilities including logical inset utilities, font features, and stacked/compound `@variant` support in custom CSS. For the full list of changes see the [Tailwind CSS v4.3 release post](https://tailwindcss.com/blog/tailwindcss-v4-3).
 
     Make sure to update your child theme with this version since we are using these new classes in the phtml to reduce the CSS size for any non-logical properties.
+
+### Removed
+
+-   Nothing Removed
+
+## [1.4.12] - 2026-12-11
+
+[1.4.12]: https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/compare/1.4.11...1.4.12
+
+### Added
+
+-   Nothing Added
+
+### Changed
+
+-   Nothing Changed
 
 ### Removed
 
@@ -972,6 +1028,22 @@ This release contains the same changes as [1.4.10].
 
 -   **Removed dependency on the reset-theme**
     For more information, please refer to the [upgrade docs](./upgrading-to-1-4-0.md).
+
+## [1.3.24] - 2026-12-11
+
+[1.3.24]: https://gitlab.hyva.io/hyva-themes/magento2-default-theme/-/compare/1.3.23...1.3.24
+
+### Added
+
+-   Nothing Added
+
+### Changed
+
+-   Nothing Changed
+
+### Removed
+
+-   Nothing Removed
 
 ## [1.3.23] - 2026-10-12
 
